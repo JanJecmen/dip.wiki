@@ -1,7 +1,7 @@
 This is the place to put all progress updates...
 
 
-## Instructions
+## Formal instructions
 
 > Familiarize yourself with the R language, its bytecode compiler, and interpreter architecture. Familiarize yourself with RIR, an alternative bytecode format, compiler, and interpreter for the language. The R bytecode compiler assumes certain invariants (such as built-in meaning of control flow statements and certain operators) about the code to make the compiled code faster. Analyze similar assumptions that are used by RIR and extend RIR to use assumptions made by GNU-R as well. Identify and implement improvements to the RIR (compiler, bytecode format, and interpreter). Discuss your results.
 
@@ -15,4 +15,6 @@ RIR: https://github.com/reactorlabs/rir
 
 ## March 2017
 
+[[Initial tasks|Initial-tasks]]
 
+[[GNU-R bytecode compiler notes|GNU-R-bytecode-compiler-notes]]
