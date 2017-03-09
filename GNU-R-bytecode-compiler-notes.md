@@ -41,12 +41,11 @@ Inlining
 * `STEPFOR.OP` - 
 * `ENDFOR.OP` - 
 * `SETLOOPVAL.OP` - 
-* `INVISIBLE.OP` - do not display returned value
-* `LDCONST.OP` - get constant from constant pool at given index and push to the stack; common consts use `LDNULL.OP`, `LDTRUE.OP`, `LDFALSE.OP`
-* `GETVAR.OP` - get symbol from constant pool at given index, look up its bound value
-* `DDVAL.OP` - ..1 ..2 ..n
+* `LDCONST.OP` - get constant from constant pool at given index and push to the stack; common consts use `LDNULL.OP`, `LDTRUE.OP`, `LDFALSE.OP`; after load, set NAMED to 2 (ie. make the const read-only)
+* `GETVAR.OP`, `GETVAR_MISSOK.OP` - get symbol from constant pool at given index, look up its bound value (missing ok or not)
+* `DDVAL.OP`, `DDVAL_MISSOK.OP` - handles `..n` variables (missing ok or not)
 * `SETVAR.OP` - 
-* `GETFUN.OP` - 
+* `GETFUN.OP` - for calls where the function is represented by a symbol (given as constant pool index)
 * `GETGLOBFUN.OP` - 
 * `GETSYMFUN.OP` - 
 * `GETBUILTIN.OP` - 
@@ -61,7 +60,7 @@ Inlining
 * `PUSHNULLARG.OP` - 
 * `PUSHTRUEARG.OP` - 
 * `PUSHFALSEARG.OP` - 
-* `CALL.OP` - 
+* `CALL.OP` - do function call, arguments passed as index into constant pool
 * `CALLBUILTIN.OP` - 
 * `CALLSPECIAL.OP` - 
 * `MAKECLOSURE.OP` - 
@@ -83,7 +82,7 @@ Inlining
 * `AND.OP` - 
 * `OR.OP` - 
 * `NOT.OP` - 
-* `DOTSERR.OP` - 
+* `DOTSERR.OP` - for wrong `...` usage
 * `STARTASSIGN.OP` - 
 * `ENDASSIGN.OP` - 
 * `STARTSUBSET.OP` - 
@@ -112,9 +111,7 @@ Inlining
 * `VECSUBASSIGN.OP` - 
 * `MATSUBASSIGN.OP` - 
 * `AND1ST.OP`, `AND2ND.OP`, `OR1ST.OP`, `OR2ND.OP` - for short-circuiting evaluation of `&&` and `||`
-* `GETVAR_MISSOK.OP` - 
-* `DDVAL_MISSOK.OP` - 
-* `VISIBLE.OP` - 
+* `VISIBLE.OP`, `INVISIBLE.OP` - do / do not display returned value
 * `SETVAR2.OP` - 
 * `STARTASSIGN2.OP` - 
 * `ENDASSIGN2.OP` - 
