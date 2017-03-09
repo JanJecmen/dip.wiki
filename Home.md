@@ -1,6 +1,12 @@
 This is the place to put all progress updates... Continuation of https://docs.google.com/document/d/1Ix9eiJ23F9M309V6NNz9O5WP4sKhlAQVeP0NH1JcUus
 
 
+## Deadlines
+
+Finished thesis: 9.5.2017 (see http://fit.cvut.cz/casovy-plan/szz-ls)
+5.6.2017
+
+
 ## Formal instructions
 
 > Familiarize yourself with the R language, its bytecode compiler, and interpreter architecture. Familiarize yourself with RIR, an alternative bytecode format, compiler, and interpreter for the language. The R bytecode compiler assumes certain invariants (such as built-in meaning of control flow statements and certain operators) about the code to make the compiled code faster. Analyze similar assumptions that are used by RIR and extend RIR to use assumptions made by GNU-R as well. Identify and implement improvements to the RIR (compiler, bytecode format, and interpreter). Discuss your results.
