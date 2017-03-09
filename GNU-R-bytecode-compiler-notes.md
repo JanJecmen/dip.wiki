@@ -21,7 +21,9 @@ Code buffer
 
 Constant folding
 
-Inlining
+Inlining - inlining handlers for particular functions installed and, when compiling function calls, if available and permitted by optimization level, used instead of standard call mechanism
+
+R functions (ie. closures) vs. BUILTIN vs. SPECIAL
 
 
 ## Instructions
@@ -50,7 +52,7 @@ Inlining
 * `GETSYMFUN.OP` - 
 * `GETBUILTIN.OP` - 
 * `GETINTLBUILTIN.OP` - 
-* `CHECKFUN.OP` - 
+* `CHECKFUN.OP` - when calling function not represented by symbol, checks that top of stack is a function after evaluating the function expression
 * `MAKEPROM.OP` - 
 * `DOMISSING.OP` - 
 * `SETTAG.OP` - 
@@ -60,19 +62,12 @@ Inlining
 * `PUSHNULLARG.OP` - 
 * `PUSHTRUEARG.OP` - 
 * `PUSHFALSEARG.OP` - 
-* `CALL.OP` - do function call, arguments passed as index into constant pool
+* `CALL.OP` - do function call, call expression passed as index into constant pool
 * `CALLBUILTIN.OP` - 
 * `CALLSPECIAL.OP` - 
 * `MAKECLOSURE.OP` - 
-* `UMINUS.OP` - 
-* `UPLUS.OP` - 
-* `ADD.OP` - 
-* `SUB.OP` - 
-* `MUL.OP` - 
-* `DIV.OP` - 
-* `EXPT.OP` - 
-* `SQRT.OP` - 
-* `EXP.OP` - 
+* `UPLUS.OP`, `UMINUS.OP`, `SQRT.OP`, `EXP.OP` - basic arithmetic with one operand (given as single constant pool index)
+* `ADD.OP`, `SUB.OP`, `MUL.OP`, `DIV.OP`, `EXPT.OP` - basic arithmetic with two operands (given as single constant pool index)
 * `EQ.OP` - 
 * `NE.OP` - 
 * `LT.OP` - 
@@ -135,7 +130,13 @@ Inlining
 * `SUBASSIGN2_N.OP` - 
 * `LOG.OP` - 
 * `LOGBASE.OP` - 
-* `MATH1.OP` - 
+* `MATH1.OP` - one argument math functions, gets constant pool index of call expression and math function pointer; these are:
+```c("floor", "ceiling", "sign",
+"expm1", "log1p",
+"cos", "sin", "tan", "acos", "asin", "atan",
+"cosh", "sinh", "tanh", "acosh", "asinh", "atanh",
+"lgamma", "gamma", "digamma", "trigamma",
+"cospi", "sinpi", "tanpi")```
 * `DOTCALL.OP` - 
 * `COLON.OP` - 
 * `SEQALONG.OP` - 
