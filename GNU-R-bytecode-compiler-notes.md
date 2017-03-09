@@ -54,9 +54,9 @@ R functions (ie. closures) vs. BUILTIN vs. SPECIAL
 * `GETINTLBUILTIN.OP` - 
 * `CHECKFUN.OP` - when calling function not represented by symbol, checks that top of stack is a function after evaluating the function expression
 * `MAKEPROM.OP` - 
-* `DOMISSING.OP` - 
+* `DOMISSING.OP` - when compiling missing arguments
+* `DODOTS.OP` - when compiling `...` argument
 * `SETTAG.OP` - 
-* `DODOTS.OP` - 
 * `PUSHARG.OP` - 
 * `PUSHCONSTARG.OP` - 
 * `PUSHNULLARG.OP` - 
