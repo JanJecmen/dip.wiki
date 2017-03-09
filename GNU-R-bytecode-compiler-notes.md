@@ -2,9 +2,27 @@ Paper: http://homepage.divms.uiowa.edu/~luke/R/compiler/compiler.pdf
 
 Sources: \<R source directory\>/src/library/compiler
 
+
 ## Compiler API
 
 `compile` compiles an expression and returns its bytecode object. `cmpfun` compiles a closure. `cmpfile` compiles a source file, which is later to be loaded using `loadcmp`.
+
+## Compiler details
+
+Stack machine
+
+Single pass
+
+Compilation environment
+
+Context
+
+Code buffer
+
+Constant folding
+
+Inlining
+
 
 ## Instructions
 
@@ -24,10 +42,7 @@ Sources: \<R source directory\>/src/library/compiler
 * `ENDFOR.OP` - 
 * `SETLOOPVAL.OP` - 
 * `INVISIBLE.OP` - do not display returned value
-* `LDCONST.OP` - 
-* `LDNULL.OP` - 
-* `LDTRUE.OP` - 
-* `LDFALSE.OP` - 
+* `LDCONST.OP` - get constant from constant pool at given index and push to the stack; common consts use `LDNULL.OP`, `LDTRUE.OP`, `LDFALSE.OP`
 * `GETVAR.OP` - get symbol from constant pool at given index, look up its bound value
 * `DDVAL.OP` - ..1 ..2 ..n
 * `SETVAR.OP` - 
