@@ -3,8 +3,11 @@ This is the place to put all progress updates... Continuation of https://docs.go
 
 ## Deadlines
 
-Finished thesis: 9.5.2017 (see http://fit.cvut.cz/casovy-plan/szz-ls)
-5.6.2017
+Finished thesis: 9.5.2017
+
+Advisor and opponent evaluations: 5.6.2017
+
+(see http://fit.cvut.cz/casovy-plan/szz-ls)
 
 
 ## Formal instructions
