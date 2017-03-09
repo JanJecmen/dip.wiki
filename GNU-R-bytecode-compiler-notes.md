@@ -68,15 +68,11 @@ R functions (ie. closures) vs. BUILTIN vs. SPECIAL
 * `MAKECLOSURE.OP` - 
 * `UPLUS.OP`, `UMINUS.OP`, `SQRT.OP`, `EXP.OP` - basic arithmetic with one operand (given as single constant pool index)
 * `ADD.OP`, `SUB.OP`, `MUL.OP`, `DIV.OP`, `EXPT.OP` - basic arithmetic with two operands (given as single constant pool index)
-* `EQ.OP` - 
-* `NE.OP` - 
-* `LT.OP` - 
-* `LE.OP` - 
-* `GE.OP` - 
-* `GT.OP` - 
-* `AND.OP` - 
-* `OR.OP` - 
-* `NOT.OP` - 
+* `LOG.OP`, `LOGBASE.OP` - one / two argument version of logarithm, currently SPECIAL (not BUILTIN)
+* `MATH1.OP` - one argument math functions, gets constant pool index of call expression and math function pointer; these are: `c("floor", "ceiling", "sign", "expm1", "log1p", "cos", "sin", "tan", "acos", "asin", "atan", "cosh", "sinh", "tanh", "acosh", "asinh", "atanh", "lgamma", "gamma", "digamma", "trigamma", "cospi", "sinpi", "tanpi")`
+* `EQ.OP`, `NE.OP`, `LT.OP`, `LE.OP`, `GE.OP`, `GT.OP` - relational two argument functions
+* `AND.OP`, `OR.OP` - vectorized `&` and `|`
+* `NOT.OP` - one argument negation `!`
 * `DOTSERR.OP` - for wrong `...` usage
 * `STARTASSIGN.OP` - 
 * `ENDASSIGN.OP` - 
@@ -128,15 +124,6 @@ R functions (ie. closures) vs. BUILTIN vs. SPECIAL
 * `SUBSET2_N.OP` - 
 * `SUBASSIGN_N.OP` - 
 * `SUBASSIGN2_N.OP` - 
-* `LOG.OP` - 
-* `LOGBASE.OP` - 
-* `MATH1.OP` - one argument math functions, gets constant pool index of call expression and math function pointer; these are:
-```c("floor", "ceiling", "sign",
-"expm1", "log1p",
-"cos", "sin", "tan", "acos", "asin", "atan",
-"cosh", "sinh", "tanh", "acosh", "asinh", "atanh",
-"lgamma", "gamma", "digamma", "trigamma",
-"cospi", "sinpi", "tanpi")```
 * `DOTCALL.OP` - 
 * `COLON.OP` - 
 * `SEQALONG.OP` - 
