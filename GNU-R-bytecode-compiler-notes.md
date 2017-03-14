@@ -115,7 +115,7 @@ Special functions are (`Filter(function(x) typeof(get(x)) == "special", builtins
 * `DFLTSUBASSIGN2.OP` - 
 * `DOLLAR.OP` - 
 * `DOLLARGETS.OP` - 
-* `ISNULL.OP`, `ISLOGICAL.OP`, `ISINTEGER.OP`, `ISDOUBLE.OP`, `ISCOMPLEX.OP`, `ISCHARACTER.OP`, `ISSYMBOL.OP`, `ISOBJECT.OP`, `ISNUMERIC.OP` - predicates
+* `ISNULL.OP`, `ISLOGICAL.OP`, `ISINTEGER.OP`, `ISDOUBLE.OP`, `ISCOMPLEX.OP`, `ISCHARACTER.OP`, `ISSYMBOL.OP`, `ISOBJECT.OP`, `ISNUMERIC.OP` - predicates for `is.xyz` calls
 * `VECSUBSET.OP` - 
 * `MATSUBSET.OP` - 
 * `VECSUBASSIGN.OP` - 
@@ -141,8 +141,6 @@ Special functions are (`Filter(function(x) typeof(get(x)) == "special", builtins
 * `SUBSET2_N.OP` - 
 * `SUBASSIGN_N.OP` - 
 * `SUBASSIGN2_N.OP` - 
-* `DOTCALL.OP` - 
-* `COLON.OP` - 
-* `SEQALONG.OP` - 
-* `SEQLEN.OP` - 
+* `DOTCALL.OP` - `.Call` handling
+* `COLON.OP`, `SEQALONG.OP`, `SEQLEN.OP` - sequences, eg. `1:10`, `seq_along` and `seq_len`
 * `DOLOOPNEXT.OP`, `DOLOOPBREAK.OP`, `SETLOOPVAL.OP` - not used
