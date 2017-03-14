@@ -7,33 +7,62 @@ Sources: \<R source directory\>/src/library/compiler
 
 `compile` compiles an expression and returns its bytecode object. `cmpfun` compiles a closure. `cmpfile` compiles a source file, which is later to be loaded using `loadcmp`.
 
+
 ## Compiler details
 
 Stack machine
 
 Single pass
 
-Compilation environment
-
-Context
-
-Code buffer
-
 Constant folding
 
-Inlining - inlining handlers for particular functions installed and, when compiling function calls, if available and permitted by optimization level, used instead of standard call mechanism
 
-R functions (ie. closures) vs. BUILTIN vs. SPECIAL
+### Compilation environment
+
+
+### Context
+
+
+### Code buffer
+
+
+### Inlining
+
+Inlining handlers for particular functions installed and, when compiling function calls, if available and permitted by optimization level, used instead of standard call mechanism
+
+_Level 0_: No inlining.
+
+_Level 1_: Functions in the base packages found through a namespace that are not shadowed by
+function arguments or visible local assignments may be inlined.
+
+_Level 2_ (default): In addition to the inlining permitted by Level 1, functions that are syntactically special
+or are considered core language functions and are found via the global environment at compile
+time may be inlined.
+
+_Level 3_: Any function in the base packages found via the global environment may be inlined.
+
+
+### R functions
+
+Closures vs. BUILTIN vs. SPECIAL - Builtin functions have all their arguments evaluated and passed to the internal function, in accordance with call-by-value, whereas special functions pass the unevaluated arguments to the internal function.
+
+Builtin functions are (`Filter(function(x) typeof(get(x)) == "builtin", builtins())`):
+
+`xtfrm`, `untracemem`, `unclass`, `trunc`, `trigamma`, `tracemem`, `tanpi`, `tanh`, `tan`, `sum`, `.subset2`, `.subset`, `storage.mode<-`, `standardGeneric`, `sqrt`, `sinpi`, `sinh`, `sin`, `sign`, `seq_len`, `seq.int`, `seq_along`, `retracemem`, `Re`, `range`, `prod`, `proc.time`, `.primUntrace`, `.primTrace`, `.Primitive`, `pos.to.env`, `oldClass<-`, `oldClass`, `nzchar`, `nargs`, `names<-`, `names`, `Mod`, `min`, `max`, `log2`, `log1p`, `log10`, `list`, `lgamma`, `levels<-`, `length<-`, `length`, `lazyLoadDBfetch`, `is.symbol`, `is.single`, `isS4`, `is.recursive`, `is.raw`, `is.pairlist`, `is.object`, `is.numeric`, `is.null`, `is.nan`, `is.name`, `is.na`, `.isMethodsDispatchOn`, `is.matrix`, `is.logical`, `is.list`, `is.language`, `is.integer`, `is.infinite`, `is.function`, `is.finite`, `is.expression`, `is.environment`, `is.double`, `is.complex`, `is.character`, `is.call`, `is.atomic`, `is.array`, `invisible`, `interactive`, `Im`, `globalenv`, `gc.time`, `gamma`, `.Fortran`, `floor`, `.External.graphics`, `.External2`, `.External`, `expm1`, `exp`, `environment<-`, `enc2utf8`, `enc2native`, `emptyenv`, `dimnames<-`, `dimnames`, `dim<-`, `dim`, `digamma`, `cumsum`, `cumprod`, `cummin`, `cummax`, `cospi`, `cosh`, `cos`, `Conj`, `class<-`, `class`, `ceiling`, `.Call.graphics`, `.Call`, `.cache_class`, `.C`, `c`, `browser`, `baseenv`, `attributes<-`, `attributes`, `attr<-`, `attr`, `atanh`, `atan`, `as.raw`, `as.numeric`, `as.logical`, `as.integer`, `asinh`, `asin`, `as.environment`, `as.double`, `as.complex`, `as.character`, `as.call`, `Arg`, `anyNA`, `any`, `all`, `acosh`, `acos`, `abs`, `+`, `%%`, `%*%`, `%/%`, `&`, `*`, `(`, `/`, `!=`, `!`, `:`, `-`, `|`, `>=`, `>`, `==`, `<=`, `<`, `^`
+
+Special functions are (`Filter(function(x) typeof(get(x)) == "special", builtins())`):
+
+`while`, `UseMethod`, `switch`, `substitute`, `signif`, `round`, `return`, `repeat`, `rep`, `quote`, `on.exit`, `next`, `missing`, `log`, `.Internal`, `if`, `function`, `forceAndCall`, `for`, `expression`, `call`, `break`, `&&`, `$<-`, `$`, `@<-`, `@`, `{`, `[[<-`, `[[`, `[<-`, `[`, `||`, `=`, `<-`, `<<-`, `~`
 
 
 ## Instructions
 
 * `BCMISMATCH.OP` - 
-* `RETURN.OP` - 
+* `RETURN.OP`, `RETURNJMP.OP` - return (long jump may be needed)
 * `GOTO.OP` - unconditional jump to label
 * `BRIFNOT.OP` - conditional jump
 * `POP.OP` - 
-* `DUP.OP` - 
+* `DUP.OP`, `DUP2ND.OP` - duplicate top of stack or second under top
 * `PRINTVALUE.OP` - 
 * `STARTLOOPCNTXT.OP` - 
 * `ENDLOOPCNTXT.OP` - 
@@ -53,15 +82,12 @@ R functions (ie. closures) vs. BUILTIN vs. SPECIAL
 * `GETBUILTIN.OP` - 
 * `GETINTLBUILTIN.OP` - 
 * `CHECKFUN.OP` - when calling function not represented by symbol, checks that top of stack is a function after evaluating the function expression
-* `MAKEPROM.OP` - 
+* `MAKEPROM.OP` - when compiling general argument, create promise after generating code for the argument (for closures, for builtins execute and push result, for special do nothing)
 * `DOMISSING.OP` - when compiling missing arguments
 * `DODOTS.OP` - when compiling `...` argument
-* `SETTAG.OP` - 
+* `SETTAG.OP` - when compiling call arguments, set tag (for named arguments)
 * `PUSHARG.OP` - 
-* `PUSHCONSTARG.OP` - 
-* `PUSHNULLARG.OP` - 
-* `PUSHTRUEARG.OP` - 
-* `PUSHFALSEARG.OP` - 
+* `PUSHCONSTARG.OP` - push general constant argument; common consts use `PUSHNULLARG.OP`, `PUSHTRUEARG.OP`, `PUSHFALSEARG.OP`
 * `CALL.OP` - do function call, call expression passed as index into constant pool
 * `CALLBUILTIN.OP` - 
 * `CALLSPECIAL.OP` - 
@@ -88,15 +114,7 @@ R functions (ie. closures) vs. BUILTIN vs. SPECIAL
 * `DFLTSUBASSIGN2.OP` - 
 * `DOLLAR.OP` - 
 * `DOLLARGETS.OP` - 
-* `ISNULL.OP` - 
-* `ISLOGICAL.OP` - 
-* `ISINTEGER.OP` - 
-* `ISDOUBLE.OP` - 
-* `ISCOMPLEX.OP` - 
-* `ISCHARACTER.OP` - 
-* `ISSYMBOL.OP` - 
-* `ISOBJECT.OP` - 
-* `ISNUMERIC.OP` - 
+* `ISNULL.OP`, `ISLOGICAL.OP`, `ISINTEGER.OP`, `ISDOUBLE.OP`, `ISCOMPLEX.OP`, `ISCHARACTER.OP`, `ISSYMBOL.OP`, `ISOBJECT.OP`, `ISNUMERIC.OP` - predicates
 * `VECSUBSET.OP` - 
 * `MATSUBSET.OP` - 
 * `VECSUBASSIGN.OP` - 
@@ -109,9 +127,7 @@ R functions (ie. closures) vs. BUILTIN vs. SPECIAL
 * `SETTER_CALL.OP` - 
 * `GETTER_CALL.OP` - 
 * `SWAP.OP` - 
-* `DUP2ND.OP` - 
 * `SWITCH.OP` - 
-* `RETURNJMP.OP` - 
 * `STARTSUBSET_N.OP` - 
 * `STARTSUBASSIGN_N.OP` - 
 * `VECSUBSET2.OP` - 
