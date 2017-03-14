@@ -19,6 +19,8 @@ Advisor and opponent evaluations: 5.6.2017
 
 GNU-R github mirror: https://github.com/wch/r-source
 
+GNU-R mirror with RIR patches: https://github.com/reactorlabs/gnur
+
 RIR: https://github.com/reactorlabs/rir
 
 
