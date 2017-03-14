@@ -41,6 +41,14 @@ time may be inlined.
 
 _Level 3_: Any function in the base packages found via the global environment may be inlined.
 
+The syntactically special and core language functions are: `languageFuns <- c("^", "~", "<", "<<-", "<=", "<-", "=", "==", ">", ">=",
+"|", "||", "-", ":", "!", "!=", "/", "(", "[", "[<-", "[[",
+"[[<-", "{", "@", "$", "$<-", "*", "&", "&&", "%/%", "%*%",
+"%%", "+",
+"::", ":::", "@<-",
+"break", "for", "function", "if", "next", "repeat", "while",
+"local", "return", "switch")`
+
 
 ### R functions
 
