@@ -7,8 +7,28 @@ Sources: \<R source directory\>/src/library/compiler
 
 `compile` compiles an expression and returns its bytecode object. `cmpfun` compiles a closure. `cmpfile` compiles a source file, which is later to be loaded using `loadcmp`.
 
+`disassemble` returns the disassembled bytecode of compiled object.
+
 
 ## Compiler details
+
+### JIT levels
+
+Controlled by the environment variable `R_ENABLE_JIT` (or by calling `enableJIT`)
+
+The possible values and their meanings are
+
+0 turn off JIT
+
+1 compile closures before they are called the first time
+
+2 same as 1, plus compile closures before duplicating (useful for packages that store closures in
+lists, like lattice)
+
+3 same as 2, plus compile all for(), while(), and repeat() loops before executing.
+
+
+### Features
 
 Stack machine
 
@@ -30,16 +50,16 @@ Constant folding
 
 Inlining handlers for particular functions installed and, when compiling function calls, if available and permitted by optimization level, used instead of standard call mechanism
 
-_Level 0_: No inlining.
+Level 0: No inlining.
 
-_Level 1_: Functions in the base packages found through a namespace that are not shadowed by
+Level 1: Functions in the base packages found through a namespace that are not shadowed by
 function arguments or visible local assignments may be inlined.
 
-_Level 2_ (default): In addition to the inlining permitted by Level 1, functions that are syntactically special
+Level 2 (default): In addition to the inlining permitted by Level 1, functions that are syntactically special
 or are considered core language functions and are found via the global environment at compile
 time may be inlined.
 
-_Level 3_: Any function in the base packages found via the global environment may be inlined.
+Level 3: Any function in the base packages found via the global environment may be inlined.
 
 The syntactically special and core language functions are: `languageFuns <- c("^", "~", "<", "<<-", "<=", "<-", "=", "==", ">", ">=",
 "|", "||", "-", ":", "!", "!=", "/", "(", "[", "[<-", "[[",
