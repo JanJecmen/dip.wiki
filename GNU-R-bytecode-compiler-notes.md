@@ -42,6 +42,8 @@ Constant folding
 
 ### Context
 
+Carries along information about whether the expression appears in tail position and should be followed by a return or, whether the result is ignored, or whether the expression is contained in a loop. The context object also contains current compiler option settings as well as functions used to issue warnings or signal errors.
+
 
 ### Code buffer
 
