@@ -85,13 +85,11 @@ Special functions are (`Filter(function(x) typeof(get(x)) == "special", builtins
 
 ## Instructions
 
-* `BCMISMATCH.OP` - 
 * `RETURN.OP`, `RETURNJMP.OP` - return (long jump may be needed)
 * `GOTO.OP` - unconditional jump to label
 * `BRIFNOT.OP` - conditional jump
 * `POP.OP` - pop stack top (eg. when evaluating sequence `{`)
 * `DUP.OP`, `DUP2ND.OP` - duplicate top of stack or second under top
-* `PRINTVALUE.OP` - 
 * `STARTLOOPCNTXT.OP`, `ENDLOOPCNTXT.OP` - to support non-local jumps in loops (start gets label after loop, end cleans up)
 * `STARTFOR.OP`, `STEPFOR.OP`, `ENDFOR.OP` - for loop init, advance and clean up
 * `LDCONST.OP` - get constant from constant pool at given index and push to the stack; common consts use `LDNULL.OP`, `LDTRUE.OP`, `LDFALSE.OP`; after load, set NAMED to 2 (ie. make the const read-only)
@@ -99,8 +97,6 @@ Special functions are (`Filter(function(x) typeof(get(x)) == "special", builtins
 * `DDVAL.OP`, `DDVAL_MISSOK.OP` - handles `..n` variables (missing ok or not)
 * `SETVAR.OP` - 
 * `GETFUN.OP` - for calls where the function is represented by a symbol (given as constant pool index)
-* `GETGLOBFUN.OP` - 
-* `GETSYMFUN.OP` - 
 * `GETBUILTIN.OP`, `GETINTLBUILTIN.OP` - when compiling builtin (possibly `.Internal`)
 * `CHECKFUN.OP` - when calling function not represented by symbol, checks that top of stack is a function after evaluating the function expression
 * `MAKEPROM.OP` - when compiling general argument, create promise after generating code for the argument (for closures, for builtins execute and push result, for special do nothing)
@@ -163,4 +159,4 @@ Special functions are (`Filter(function(x) typeof(get(x)) == "special", builtins
 * `SUBASSIGN2_N.OP` - 
 * `DOTCALL.OP` - `.Call` handling
 * `COLON.OP`, `SEQALONG.OP`, `SEQLEN.OP` - sequences, eg. `1:10`, `seq_along` and `seq_len`
-* `DOLOOPNEXT.OP`, `DOLOOPBREAK.OP`, `SETLOOPVAL.OP` - not used
+* `BCMISMATCH.OP`, `PRINTVALUE.OP`, `GETGLOBFUN.OP`, `GETSYMFUN.OP`, `DOLOOPNEXT.OP`, `DOLOOPBREAK.OP`, `SETLOOPVAL.OP` - not used
