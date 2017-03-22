@@ -34,7 +34,15 @@ Stack machine
 
 Single pass
 
-Constant folding
+
+### Constant folding
+
+Function `constantFold(expr, cntx)`
+
+* if `expr` is function call: constant fold iff the called function is one of `"+", "-", "*", "/", "^", "(", ">", ">=", "==", "!=", "<", "<=", "||", "&&", "!", "|", "&", "%%", "c", "rep", ":", "abs", "acos", "acosh", "asin", "asinh", "atan", "atan2", "atanh", "ceiling", "choose", "cos", "cosh", "exp", "expm1", "floor", "gamma", "lbeta", "lchoose", "lgamma", "log", "log10", "log1p", "log2", "max", "min", "prod", "range", "round", "seq_along", "seq.int", "seq_len", "sign", "signif", "sin", "sinh", "sqrt", "sum", "tan", "tanh", "trunc", "baseenv", "emptyenv", "globalenv", "Arg", "Conj", "Im", "Mod", "Re", "is.R"`, not shadowed, and all arguments are constant-foldable
+* if `expr` is symbol: constant fold iff it is one of `"pi", "T", "F"` and not shadowed at compile time
+* if it is promise or bytecode: signal error
+* otherwise check: constant fold iff mode is one of `"numeric", "logical", "NULL", "complex", "character"` and length is at most 10
 
 
 ### Compilation environment
