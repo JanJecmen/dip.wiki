@@ -34,4 +34,4 @@ RIR fork: https://github.com/JanJecmen/rir
 
 ### Benchmarks
 
-In the forked repo: `tools/bench-speedup.sh` - takes one optional command line argument (hash of revision to benchmark), runs benchmarks and saves the measurments + plots (in png and pdf)
+In the forked repo: `tools/bench-speedup.sh` - takes one optional command line argument (hash of revision to benchmark, defaults to HEAD), runs benchmarks and saves the measurments + plots (in png and pdf)
