@@ -1,5 +1,6 @@
-```
 In RIR
+
+```
 > `+`
 function (e1, e2)  .Primitive("+")
 > f <- function (n) n + 1
@@ -24,8 +25,11 @@ function(a, b) a - b
 > f(3)
 R: rir/src/interpreter/interp.c:1626: ins_guard_fun_: Assertion `val == expected' failed.
 Aborted (core dumped)
+```
 
 In vanilla GNU R
+
+```
 > `+`
 function (e1, e2)  .Primitive("+")
 > f <- function (n) n + 1
