@@ -23,6 +23,8 @@ GNU-R mirror with RIR patches: https://github.com/reactorlabs/gnur
 
 RIR: https://github.com/reactorlabs/rir
 
+RIR fork: https://github.com/JanJecmen/rir
+
 
 ## March 2017
 
