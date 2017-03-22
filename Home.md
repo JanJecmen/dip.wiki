@@ -29,3 +29,7 @@ RIR: https://github.com/reactorlabs/rir
 [[Initial tasks|Initial-tasks]]
 
 [[GNU-R bytecode compiler notes|GNU-R-bytecode-compiler-notes]]
+
+### Benchmarks
+
+In the forked repo: `tools/bench-speedup.sh` - takes one optional command line argument (hash of revision to benchmark), runs benchmarks and saves the measurments + plots (in png and pdf)
