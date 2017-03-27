@@ -18,8 +18,6 @@ inline static BC dupi();
 
 Added bytecodes: `gt_`, `le_`, `ge_`, `eq_`, `ne_`
 
-For now, copy-paste code for their implementation in our interpreter... maybe factor out to a function?
-
 
 ***
 
