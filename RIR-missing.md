@@ -14,14 +14,17 @@ inline static BC dupi();
 
 ***
 
-`>` `<=` `>=` `==` `!=`
-
-Added bytecodes: `gt_`, `le_`, `ge_`, `eq_`, `ne_`
-
+Relops `>` `<=` `>=` `==` `!=`: added bytecodes: `gt_`, `le_`, `ge_`, `eq_`, `ne_`
 
 ***
 
-`&` `|` `!`
+Unary `+` and `-`: added bc `uplus_` and `uminus_`
+
+***
+
+`&` `|`
+
+Added bc `not_` for `!`
 
 ***
 
