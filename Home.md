@@ -37,3 +37,5 @@ RIR fork: https://github.com/JanJecmen/rir
 In the forked repo: `tools/bench-speedup.sh` - takes one optional command line argument (hash of revision to benchmark, defaults to HEAD), runs benchmarks and saves the measurments + plots (in png and pdf)
 
 Output backed up here: https://github.com/JanJecmen/dip/tree/master/benchmarks
+
+Added also script to plot history of running times of rir across past revisions. The plots are backed up at the same place.
