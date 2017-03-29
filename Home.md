@@ -38,4 +38,4 @@ In the forked repo: `tools/bench-speedup.sh` - takes one optional command line a
 
 Output backed up here: https://github.com/JanJecmen/dip/tree/master/benchmarks
 
-Added also script to plot history of running times of rir across past revisions. The plots are backed up at the same place.
+Added also script to plot history of running times of rir across past revisions. The plots are backed up at the same place as `speedup_history.png`.
