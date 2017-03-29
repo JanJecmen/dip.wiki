@@ -6,3 +6,9 @@
 - co ma gnur a nema rir: operace (&, |), switch, math1, :
 
 - non-local break a next: priklad?!
+
+
+- historie zrychleni
+- sync a pr
+- kde rir ztraci na gnur (kde se alokuje)
+
