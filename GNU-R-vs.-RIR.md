@@ -81,6 +81,30 @@ GNU-R uses constant folding (but no constant propagation)
 
 
 
+## Constant arguments
 
+GNU-R has `PUSHCONSTARG` instruction that saves the creation of a promise.
+
+GNU-R
+```
+> disassemble(cmpfun(function() f(2)))
+Note: no visible global function definition for 'f' 
+list(.Code, list(8L, GETFUN.OP, 1L, PUSHCONSTARG.OP, 2L, CALL.OP, 
+    0L, RETURN.OP), list(f(2), f, 2))
+```
+
+RIR
+```
+> rir.disassemble(rir.compile(function() f(2)))
+   ldfun_  1 # f
+   call_ [ 0] 
+        -> f(2)
+           Prof : [0, <0> ]
+   ret_ 
+------------------------
+@0
+   push_  2 # [1] 2
+   ret_
+```
 
 
