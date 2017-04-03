@@ -5,23 +5,21 @@ RIR creates loop context for every `beginloop_` instruction. GNU-R optimizes the
 GNU-R:
 ```
 > f
-function() { x <- 0; for (i in 1:100) for (j in 1:100) for (k in 1:100) x <- x + i + j + k; cat("x is", x, "\n") }
-<bytecode: 0x3719878>
+function() for (i in 1:100) for (j in 1:100) for (k in 1:1000) NULL
+<bytecode: 0x2696388>
 > system.time(f())
-x is 151500000 
    user  system elapsed 
-  0.048   0.000   0.051 
+  0.132   0.000   0.133
 ```
 
 RIR:
 ```
 > f
-function() { x <- 0; for (i in 1:100) for (j in 1:100) for (k in 1:100) x <- x + i + j + k; cat("x is", x, "\n") }
-<bytecode: 0x2895e00>
+function() for (i in 1:100) for (j in 1:100) for (k in 1:1000) NULL
+<bytecode: 0x30b04c0>
 > system.time(f())
-x is 151500000 
    user  system elapsed 
-  0.540   0.000   0.542
+  2.544   0.000   2.557
 ```
 
 
@@ -72,6 +70,29 @@ function (a, b) if (a - b < 0L) a else b
 ```
 
 
+## Function calls
+
+GNU-R:
+```
+> f
+function() {}
+<bytecode: 0x2660d60>
+> system.time(for (i in 1:10000000) f())
+   user  system elapsed 
+  1.712   0.108   1.831
+```
+
+RIR:
+```
+> f
+function() {}
+<bytecode: 0x2aff0a8>
+> system.time(for (i in 1:10000000) f())
+   user  system elapsed 
+  2.332   0.036   2.374
+```
+
+
 ## Constant folding
 
 GNU-R uses constant folding (but no constant propagation)
@@ -79,13 +100,14 @@ GNU-R uses constant folding (but no constant propagation)
 
 ## Allocations
 
+RIR's `BINOP` allocates a new vector every time. Maybe if operands were temporaries we could reuse them.
 
 
-## Constant arguments
+### Constant arguments
 
 GNU-R has `PUSHCONSTARG` instruction that saves the creation of a promise.
 
-GNU-R
+GNU-R:
 ```
 > disassemble(cmpfun(function() f(2)))
 Note: no visible global function definition for 'f' 
@@ -93,7 +115,7 @@ list(.Code, list(8L, GETFUN.OP, 1L, PUSHCONSTARG.OP, 2L, CALL.OP,
     0L, RETURN.OP), list(f(2), f, 2))
 ```
 
-RIR
+RIR:
 ```
 > rir.disassemble(rir.compile(function() f(2)))
    ldfun_  1 # f
@@ -106,5 +128,4 @@ RIR
    push_  2 # [1] 2
    ret_
 ```
-
 
