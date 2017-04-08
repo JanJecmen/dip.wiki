@@ -129,3 +129,36 @@ RIR:
    ret_
 ```
 
+
+***
+
+Snippet from the `nbodies.r` benchmark:
+```
+advance <- function(dt) {
+    dxx <- outer(body_x, body_x, "-")  # ~2x faster then nested for loops
+    dyy <- outer(body_y, body_y, "-")
+    dzz <- outer(body_z, body_z, "-")
+    distance <- sqrt(dxx * dxx + dyy * dyy + dzz * dzz)
+    mag <- dt / (distance * distance * distance)  # ~fast as distance^3
+    diag(mag) <- 0
+    body_vx <<- body_vx - as.vector((dxx * mag) %*% body_mass)
+    body_vy <<- body_vy - as.vector((dyy * mag) %*% body_mass)
+    body_vz <<- body_vz - as.vector((dzz * mag) %*% body_mass)
+    body_x <<- body_x + dt * body_vx
+    body_y <<- body_y + dt * body_vy
+    body_z <<- body_z + dt * body_vz
+}
+```
+
+GNU-R makes
+* 3 calls to `outer`, each with 3 promises
+* call to `sqrt` with a promise
+* 3 calls to `as.vector` with 3 promises (each has a callbuiltin for `%*%`)
+
+RIR makes
+* 3 calls to `outer`, each with 3 promises
+* call to `sqrt` w/o a promise
+* call to `diag<-` w/o a promise
+* 6 calls to `<<-`, each with 2 promises (one of them creates additional promise for `as.vector` that calls `%*%` w/o a promise)
+
+
