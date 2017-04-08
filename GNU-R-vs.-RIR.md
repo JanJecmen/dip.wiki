@@ -131,6 +131,31 @@ RIR:
 
 
 ***
+GNU R AST interpreter!
+```
+> f
+function(x) {}
+> g
+function(x) f(x)
+> system.time(for (i in 1:10000000) g(i))
+   user  system elapsed 
+  4.184   0.008   4.196
+```
+
+vs. RIR
+```
+> f
+function(x) {}
+<bytecode: 0x1743cc0>
+> g
+function(x) f(x)
+<bytecode: 0x4210ad0>
+> system.time(for (i in 1:10000000) g(i))
+   user  system elapsed 
+  5.864   0.008   5.883
+```
+
+***
 
 Snippet from the `nbodies.r` benchmark:
 ```
