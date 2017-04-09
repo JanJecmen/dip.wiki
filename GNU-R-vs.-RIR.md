@@ -171,6 +171,9 @@ function(x) f(x)
   5.864   0.008   5.883
 ```
 
+- rirCallClosure: optimizing
+- doCall: profileCall
+
 ***
 
 Snippet from the `nbodies.r` benchmark:
