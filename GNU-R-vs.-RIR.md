@@ -145,6 +145,19 @@ function(x) f(x)
   4.184   0.008   4.196
 ```
 
+vs. GNU R bytecode
+```
+> f
+function(x) {}
+<bytecode: 0x2042158>
+> g
+function(x) f(x)
+<bytecode: 0x1f0bd78>
+> system.time(for (i in 1:10000000) g(i))
+   user  system elapsed 
+  4.288   0.036   4.331
+```
+
 vs. RIR
 ```
 > f
