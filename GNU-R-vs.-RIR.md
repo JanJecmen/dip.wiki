@@ -173,6 +173,11 @@ function(x) f(x)
 
 - rirCallClosure: optimizing
 - doCall: profileCall
+- gnur uses cache (`smallcache`, `CACHE_ON_STACK`) for constants
+- both call to `findFun`, `mkPROMISE` (gnur in `MAKEPROM` instruction, rir during `call_`)
+- NewEnvironment, 2 begincontexts
+- rir: maybe `closureArgumentAdaptor` -> `matchArgs`
+- more function calls at C level?
 
 ***
 
