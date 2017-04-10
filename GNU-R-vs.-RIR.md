@@ -27,46 +27,38 @@ function() for (i in 1:100) for (j in 1:100) for (k in 1:1000) NULL
 
 RIR uses `guard_fun_` instruction. GNU-R checks only at compile time and assumes that no redefinitions happen.
 
-GNU-R:
+GNUR:
 ```
-> f
-function (a, b) if (a - b < 0L) a else b
-<bytecode: 0x411e030>
-> disassemble(f)
-list(.Code, list(8L, GETVAR.OP, 1L, GETVAR.OP, 2L, SUB.OP, 3L, 
-    LDCONST.OP, 4L, LT.OP, 5L, BRIFNOT.OP, 0L, 17L, GETVAR.OP, 
-    1L, RETURN.OP, GETVAR.OP, 2L, RETURN.OP), list(if (a - b < 
-    0L) a else b, a, b, a - b, 0L, a - b < 0L))
-> system.time(for (i in 1:2000000L) f(i, 17L))
+list(.Code, list(8L, LDCONST.OP, 1L, RETURN.OP), list({
+    1 + 2
+}, 3))
+system.time(for (i in 1:10000000L) f())
    user  system elapsed 
-  0.940   0.004   0.947 
+  1.240   0.008   1.249 
 ```
 
 RIR:
 ```
-> f
-function (a, b) if (a - b < 0L) a else b
-<bytecode: 0x3351f70>
-> rir.disassemble(f)
-   guard_fun_  if == 0x232e668
-   guard_fun_  < == 0x2333420
-   guard_fun_  - == 0x2333a08
-   ldvar_  2503 # a
-   ldvar_  2504 # b
-   sub_ 
-   push_  2513 # [1] 0
-   lt_ 
-   asbool_ 
-   brtrue_  0
-   ldvar_  2504 # b
-   br_  1
-0:
-   ldvar_  2503 # a
-1:
-   ret_ 
-> system.time(for (i in 1:2000000L) f(i, 17L))
+function() { 1 + 2 }
+system.time(for (i in 1:10000000L) f())
    user  system elapsed 
-  1.356   0.004   1.359
+  2.468   0.000   2.469 
+
+0x24af5d8
+   guard_fun_  { == 0x159bcd8
+   guard_fun_  + == 0x159eab0
+   push_  7 # [1] 3
+   ret_ 
+system.time(for (i in 1:10000000L) fc())
+   user  system elapsed 
+  1.976   0.008   1.983 
+
+0x2d155c0
+   push_  7 # [1] 3
+   ret_ 
+system.time(for (i in 1:10000000L) fc())
+   user  system elapsed 
+  1.440   0.020   1.471 
 ```
 
 
