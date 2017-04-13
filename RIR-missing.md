@@ -18,7 +18,6 @@ $<-		special		call_stack_					startassign dollargets endassign
 switch		special		call_						switch
 
 |		builtin		static_call_stack_				or
-:		builtin		static_call_stack_				colon
 &		builtin		static_call_stack_				and
 %*%		builtin		static_call_stack_				callbuiltin
 ```
