@@ -1,5 +1,5 @@
 ```
-func	type		rir							gnur
+func		type		rir						gnur
 
 ~		special		call_						callspecial
 <<-		special		call_						setvar2
@@ -26,13 +26,13 @@ switch		special		call_						switch
 
 `.Internal`
 
-***
+`.Call`
 
 `math1`
 
 ***
 
-`:` `seq_along` `seq_len`
+`seq_along` `seq_len`
 
 ***
 
