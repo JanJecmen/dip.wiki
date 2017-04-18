@@ -1,4 +1,13 @@
 
+```
+execute <- function(FUN) {
+    envir <- parent.frame(2)
+    FUN <- get(as.character(FUN), mode = "function", envir = envir)
+    return(FUN)
+}
+```
+gnur: 7 promises, rir: 9 promises
+
 
 - constant folding: nedelaj propagation, jenom ciste folding: symbol se najde a zkusi foldnout, call foldne vsechny argumenty a provede call (jen pro dany fce), jinak pokud je to dost maly...
 
