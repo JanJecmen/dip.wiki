@@ -23,4 +23,11 @@ function () {
 }
 ```
 
+***
 
+Aliases for running `R`s
+```
+alias rir='pushd ~/Documents/fork-rir/build && R_ENABLE_JIT=2 ../tools/R --vanilla && popd'
+alias gnur='pushd ~/Documents/fork-rir/external/custom-r/bin && R_ENABLE_JIT=2 ./R --vanilla && popd'
+alias vanilla='pushd ~/Documents/fork-rir/external/custom-r/bin && R_ENABLE_JIT=0 ./R --vanilla && popd'
+```
